@@ -1,0 +1,11 @@
+# Local QA / tooling artifacts — not part of the published site
+whalen-desktop*.png
+whalen-mobile*.png
+.playwright-mcp/
+preview.html
+*.log
+.DS_Store
+.idea/
+
+# Local-only operational notes (never publish)
+*.local.md

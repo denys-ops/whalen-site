@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Whalen — The SaaS human-risk platform</title>
+  <meta name="description" content="Whalen turns phishing simulations into measured behavior change. Simulate, teach, re-test and prove — one loop, one platform. Built for lean security teams." />
+  <meta name="theme-color" content="#0a0f1e" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Whalen" />
+  <meta property="og:title" content="Whalen — The SaaS human-risk platform" />
+  <meta property="og:description" content="Attackers can test your people every day. Now you can too. Simulate, teach, re-test and prove behavior change — one loop, one platform." />
+  <meta property="og:url" content="https://whalen.ai/" />
+  <meta property="og:image" content="https://whalen.ai/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Whalen — The SaaS human-risk platform" />
+  <meta name="twitter:description" content="Attackers can test your people every day. Now you can too." />
+  <meta name="twitter:image" content="https://whalen.ai/assets/og-image.png" />
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Fonts: Inter (system face) + Jost (wordmark). Fallbacks keep the page intact if fonts are blocked. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Whalen — single-page site. Deliberately dark-only: the brand lives in a deep-navy,
+       deep-ocean world (the whale, the night-time attacker). Light mode is intentionally
+       not offered — it would fight the identity, not serve it. */
+    :root {
+      --bg: #0a0f1e;
+      --bg-2: #0d1526;
+      --panel: rgba(255, 255, 255, 0.035);
+      --panel-2: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(139, 156, 214, 0.35);
+      --ink: #f4f7ff;
+      --muted: #97a4bd;
+      --dim: #61708c;
+      --blue: #5b8def;
+      --violet: #8b7cf6;
+      --pink: #ec6fa8;
+      --green: #4ade80;
+      --cta: #4c7df0;
+      --cta-hover: #679af6;
+      --grad: linear-gradient(92deg, var(--blue) 2%, var(--violet) 52%, var(--pink) 98%);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --maxw: 1080px;
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mark: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      backdrop-filter: saturate(140%) blur(14px);
+      -webkit-backdrop-filter: saturate(140%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    header.scrolled { border-bottom-color: var(--border); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 30px; height: auto; opacity: 0.98; }
+    .brand .word {
+      font-family: var(--font-mark);
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      color: #fff;
+      background: var(--cta);
+      box-shadow: 0 8px 26px -8px rgba(76, 125, 240, 0.7);
+    }
+    .btn-primary:hover { background: var(--cta-hover); transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(76, 125, 240, 0.85); }
+    .btn-ghost { color: var(--ink); border-color: var(--border-strong); background: var(--panel); }
+    .btn-ghost:hover { background: var(--panel-2); transform: translateY(-2px); }
+    .nav .btn { padding: 9px 18px; font-size: 0.9rem; }
+    @media (max-width: 440px) { .nav .btn { padding: 8px 14px; font-size: 0.82rem; } .brand .word { font-size: 1.35rem; } }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; text-align: center; padding: clamp(64px, 11vw, 120px) 0 clamp(44px, 6vw, 74px); overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -30% -10% auto -10%;
+      height: 720px;
+      background:
+        radial-gradient(42% 55% at 30% 20%, rgba(91, 141, 239, 0.28), transparent 70%),
+        radial-gradient(40% 55% at 70% 12%, rgba(236, 111, 168, 0.18), transparent 70%),
+        radial-gradient(46% 60% at 52% 40%, rgba(139, 124, 246, 0.22), transparent 72%);
+      filter: blur(20px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+
+    .hero-mark { width: clamp(84px, 13vw, 128px); margin: 0 auto 26px; opacity: 0.97; filter: drop-shadow(0 10px 40px rgba(91,141,239,0.35)); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #cdd7ee;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      margin-bottom: 26px;
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    h1 {
+      font-size: clamp(2.35rem, 5.6vw, 4.3rem);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 auto 22px;
+      max-width: 16ch;
+      text-wrap: balance;
+    }
+    .hero p.sub {
+      font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+      color: var(--muted);
+      max-width: 40ch;
+      margin: 0 auto 22px;
+      text-wrap: balance;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      color: var(--dim);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 38px;
+    }
+    .meta span { display: inline-flex; align-items: center; gap: 9px; }
+    .meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .link-quiet { color: var(--muted); font-weight: 600; font-size: 0.95rem; padding: 12px 8px; transition: color 0.2s ease; }
+    .link-quiet:hover { color: var(--ink); }
+
+    /* ---------- Section shell ---------- */
+    section.block { padding: clamp(60px, 9vw, 108px) 0; position: relative; }
+    .block-head { max-width: 640px; margin-bottom: clamp(40px, 5vw, 60px); }
+    .block-head.center { margin-inline: auto; text-align: center; }
+    .block-sub { margin: 16px 0 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.12rem); max-width: 54ch; }
+    h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); border: 0; margin: 0; }
+
+    /* ---------- The loop ---------- */
+    .loop {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .loop li {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .loop li:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--panel-2); }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0a0f1e;
+      background: var(--grad);
+      margin-bottom: 16px;
+    }
+    .loop h3 { font-size: 1.22rem; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .loop p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .loop li::after {
+      content: "→";
+      position: absolute;
+      right: -14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+    .loop li:last-child::after { display: none; }
+    .loop-caption { margin: 30px 0 0; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+    @media (max-width: 900px) {
+      .loop { grid-template-columns: repeat(2, 1fr); }
+      .loop li:nth-child(2)::after { display: none; }
+      .loop li::after { content: "↓"; right: 50%; top: auto; bottom: -22px; transform: translateX(50%); }
+    }
+    @media (max-width: 520px) {
+      .loop { grid-template-columns: 1fr; }
+      .loop li:nth-child(2)::after { content: "↓"; right: 50%; bottom: -22px; top: auto; display: block; }
+    }
+
+    /* ---------- Product / capabilities ---------- */
+    .cards {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--panel-2); }
+    .card h3 { font-size: 1.14rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .chip {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+    .chip.live { color: var(--green); border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08); }
+    .chip.pilot { color: #86b0ff; border-color: rgba(91, 141, 239, 0.4); background: rgba(91, 141, 239, 0.08); }
+    .cards-note { margin: 28px 0 0; color: var(--dim); font-size: 0.95rem; }
+    @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+    /* ---------- Closing ---------- */
+    .closing { text-align: center; position: relative; overflow: hidden; }
+    .closing::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -40% -10%;
+      height: 460px;
+      background: radial-gradient(50% 70% at 50% 90%, rgba(139, 124, 246, 0.22), transparent 70%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+    .closing .wrap { position: relative; z-index: 1; }
+    .closing h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 18ch; margin: 0 auto 30px; }
+    .closing .contact { margin-top: 22px; color: var(--dim); font-size: 0.95rem; }
+    .closing .contact a { color: var(--muted); font-weight: 600; }
+    .closing .contact a:hover { color: var(--ink); }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 40px 0; }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--dim);
+      font-size: 0.9rem;
+    }
+    .foot .brand .word { font-size: 1.25rem; }
+    .foot .brand img { width: 24px; }
+    .foot .right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* ---------- Reveal animation ---------- */
+    /* Visible by default; only hidden (pre-animation) when JS is present, so no-JS
+       viewers and crawlers always see the content. */
+    .reveal { transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    html.js .reveal:not(.in) { opacity: 0; transform: translateY(22px); }
+    .reveal[data-d="1"] { transition-delay: 0.08s; }
+    .reveal[data-d="2"] { transition-delay: 0.16s; }
+    .reveal[data-d="3"] { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      html.js .reveal:not(.in) { opacity: 1; transform: none; }
+      .reveal { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Whalen home">
+        <img src="assets/whale.png" alt="" aria-hidden="true" />
+        <span class="word">Whalen</span>
+      </a>
+      <a class="btn btn-ghost" href="mailto:kateryna@whalen.ai?subject=Whalen%20pilot%20inquiry">Request a pilot</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-mark reveal in" src="assets/whale.png" alt="Whalen" />
+        <div class="pill reveal in" data-d="1"><span class="dot"></span> The SaaS human-risk platform</div>
+        <h1 class="reveal in" data-d="1">Attackers can test your people every day.<br /><span class="grad-text">Now you can too.</span></h1>
+        <p class="sub reveal in" data-d="2">Whalen turns phishing simulations into measured behavior change — not another course nobody remembers.</p>
+        <div class="meta reveal in" data-d="2">
+          <span>Cloud SaaS</span>
+          <span>The full loop — simulate to proof</span>
+          <span>Built for lean security teams</span>
+        </div>
+        <div class="cta-row reveal in" data-d="3">
+          <a class="btn btn-primary" href="mailto:kateryna@whalen.ai?subject=Whalen%20pilot%20inquiry">Request a pilot</a>
+          <a class="link-quiet" href="#loop">See how it works →</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- THE LOOP -->
+    <section class="block" id="loop">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <p class="eyebrow grad-text">How it works</p>
+          <h2>A completed course isn't protection.<br />Changed behavior is.</h2>
+        </div>
+        <ol class="loop">
+          <li class="reveal"><span class="step-num">1</span><h3>Simulate</h3><p>A realistic attack on a real team — email lures that look like the ones they actually get.</p></li>
+          <li class="reveal" data-d="1"><span class="step-num">2</span><h3>Teach</h3><p>Whoever slips is enrolled in a short, focused course — automatically, in the moment it matters.</p></li>
+          <li class="reveal" data-d="2"><span class="step-num">3</span><h3>Re-test</h3><p>The same skill, a different scenario. Learning that isn't checked isn't learning.</p></li>
+          <li class="reveal" data-d="3"><span class="step-num">4</span><h3>Prove</h3><p>The number that matters: did behavior actually change? Every loop makes the next one sharper.</p></li>
+        </ol>
+        <p class="loop-caption reveal">One loop, one platform — <span class="grad-text">from simulation to proof.</span></p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- PRODUCT -->
+    <section class="block" id="product">
+      <div class="wrap">
+        <div class="block-head reveal">
+          <p class="eyebrow grad-text">The product</p>
+          <h2>Built and working — <span class="grad-text">cloud launch next.</span></h2>
+          <p class="block-sub">The full loop already runs end to end. We're hardening it for the cloud and onboarding our first design partners now.</p>
+        </div>
+        <ul class="cards">
+          <li class="card reveal">
+            <span class="chip live">Built</span>
+            <h3>Email simulations</h3>
+            <p>Realistic phishing campaigns wired to real templates, landing pages and sending profiles — launched from one place.</p>
+          </li>
+          <li class="card reveal" data-d="1">
+            <span class="chip live">Built</span>
+            <h3>Auto-assigned training</h3>
+            <p>Click a lure and you're enrolled in the right course automatically — no manual chase-ups for a lean security team.</p>
+          </li>
+          <li class="card reveal" data-d="2">
+            <span class="chip live">Built</span>
+            <h3>Risk dashboard</h3>
+            <p>Click rates, credential submissions and an organizational human-risk score — the trend, not just the last campaign.</p>
+          </li>
+          <li class="card reveal">
+            <span class="chip live">Built</span>
+            <h3>Customer-specific scenarios</h3>
+            <p>Lures built from your roles, workflows and real risks — because generic phishing tests generic behavior.</p>
+          </li>
+          <li class="card reveal" data-d="1">
+            <span class="chip pilot">Coming</span>
+            <h3>Re-test loop</h3>
+            <p>Send the same skill in a new scenario and measure the behavioral delta over time, per team and per person.</p>
+          </li>
+          <li class="card reveal" data-d="2">
+            <span class="chip pilot">Coming</span>
+            <h3>Human Risk Score</h3>
+            <p>One number that rolls click behavior, repeat failures and training into a signal leadership can act on.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- CLOSING -->
+    <section class="block closing">
+      <div class="wrap">
+        <h2 class="reveal">Let's make your people <span class="grad-text">harder to catch.</span></h2>
+        <div class="cta-row reveal" data-d="1" style="justify-content:center;">
+          <a class="btn btn-primary" href="mailto:kateryna@whalen.ai?subject=Whalen%20pilot%20inquiry">Request a pilot</a>
+        </div>
+        <p class="contact reveal" data-d="2">Or email us directly — <a href="mailto:kateryna@whalen.ai">kateryna@whalen.ai</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top" aria-label="Whalen home">
+        <img src="assets/whale.png" alt="" aria-hidden="true" />
+        <span class="word">Whalen</span>
+      </a>
+      <div class="right">
+        <span>The SaaS human-risk platform</span>
+        <span aria-hidden="true">·</span>
+        <span>Founded in Ukraine</span>
+        <span aria-hidden="true">·</span>
+        <span>© 2026 Whalen</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mark JS as available so the reveal animation can hide-then-show; without JS
+    // the content stays visible (see CSS: html.js .reveal:not(.in)).
+    document.documentElement.classList.add('js');
+
+    // Header border on scroll
+    var header = document.getElementById('site-header');
+    var onScroll = function () {
+      if (window.scrollY > 8) { header.classList.add('scrolled'); }
+      else { header.classList.remove('scrolled'); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Scroll reveal (skipped when reduced motion is preferred)
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var toReveal = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.in)'));
+    if (reduce || !('IntersectionObserver' in window)) {
+      toReveal.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      toReveal.forEach(function (el) { io.observe(el); });
+    }
+  </script>
+</body>
+</html>
